@@ -1,7 +1,7 @@
 package graph;
 
-import algorithm.GreedySearch;
-import vector.OrderedVector;
+import algorithm.ASearch;
+import vector.GreedyOrderedVector;
 
 public class Graph {
 
@@ -67,18 +67,21 @@ public class Graph {
         bucharest.addNeighbor(pitesti, 101);
         bucharest.addNeighbor(giurgiu, 90);
 
-        OrderedVector orderedVector = new OrderedVector(5);
-        orderedVector.insert(arad);
-        orderedVector.insert(craiova);
-        orderedVector.insert(bucharest);
-        orderedVector.insert(dobreta);
+        GreedyOrderedVector GreedyOrderedVector = new GreedyOrderedVector(5);
+        GreedyOrderedVector.insert(arad);
+        GreedyOrderedVector.insert(craiova);
+        GreedyOrderedVector.insert(bucharest);
+        GreedyOrderedVector.insert(dobreta);
 
-        orderedVector.print();
+        GreedyOrderedVector.print();
 
-        GreedySearch greedySearch = new GreedySearch(bucharest);
-        greedySearch.search(arad);
+        // GreedySearch greedySearch = new GreedySearch(bucharest);
+        // greedySearch.search(arad);
 
-        arad.findClosestByStraightLine();
+        ASearch aSearch = new ASearch(bucharest);
+        aSearch.search(arad);
+
+        // arad.findClosestByStraightLine();
 
     }
 }

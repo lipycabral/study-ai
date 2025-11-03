@@ -1,20 +1,20 @@
 package vector;
 
-import graph.Vertex;
+import graph.Neighbor;
 
-public class OrderedVector {
+public class AOrderedVector {
 
-    private final Vertex[] data;
+    private final Neighbor[] data;
     private int lastPosition;
     private final int capacity;
 
-    public OrderedVector(int capacity) {
-        this.data = new Vertex[capacity];
+    public AOrderedVector(int capacity) {
+        this.data = new Neighbor[capacity];
         this.lastPosition = -1;
         this.capacity = capacity;
     }
 
-    public Vertex[] getData() {
+    public Neighbor[] getData() {
         return data;
     }
 
@@ -23,12 +23,12 @@ public class OrderedVector {
             System.out.println("The vector is empty");
         } else {
             for (int i = 0; i <= lastPosition; i++) {
-                System.out.println(i + " - " + data[i].getName() + " - " + data[i].getDistanceToSource());
+                System.out.println(i + " - " + data[i].getVertex().getName() + " - " + data[i].getTotalCost() + " - " + data[i].getCost());
             }
         }
     }
 
-    public void insert(Vertex value) {
+    public void insert(Neighbor value) {
         if (lastPosition == capacity - 1) {
             System.out.println("The vector is full");
         }
@@ -55,7 +55,7 @@ public class OrderedVector {
         lastPosition++;
     }
 
-    public void remove(Vertex value) {
+    public void remove(Neighbor value) {
         if (lastPosition == -1) {
             System.out.println("The vector is empty");
         }
@@ -72,7 +72,7 @@ public class OrderedVector {
         }
     }
 
-    public int search(Vertex value) {
+    public int search(Neighbor value) {
         for (int i = 0; i <= lastPosition; i++) {
             if (this.data[i].equals(value)) {
                 return i;

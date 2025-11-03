@@ -2,7 +2,7 @@ package algorithm;
 
 import graph.Neighbor;
 import graph.Vertex;
-import vector.OrderedVector;
+import vector.GreedyOrderedVector;
 
 public class GreedySearch {
 
@@ -21,14 +21,14 @@ public class GreedySearch {
             found = true;
             System.out.println("Encontrado: " + found);
         } else {
-            OrderedVector orderedVector = new OrderedVector(actual.getSizeNeighbors());
+            GreedyOrderedVector GreedyOrderedVector = new GreedyOrderedVector(actual.getSizeNeighbors());
             for (Neighbor neighbor : actual.getNeighbors()) {
                 neighbor.getVertex().setVisited(true);
-                orderedVector.insert(neighbor.getVertex());
+                GreedyOrderedVector.insert(neighbor.getVertex());
             }
-            orderedVector.print();
-            if (orderedVector.getData()[0] != null) {
-                search(orderedVector.getData()[0]);
+            GreedyOrderedVector.print();
+            if (GreedyOrderedVector.getData()[0] != null) {
+                search(GreedyOrderedVector.getData()[0]);
             }
         }
     }
